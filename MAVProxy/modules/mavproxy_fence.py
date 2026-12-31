@@ -488,9 +488,19 @@ class FenceModule(mission_item_protocol.MissionItemProtocolModule):
 
     def cmd_remove(self, args):
         '''deny remove on fence - requires renumbering etc etc'''
-        print("remove is not currently supported for fence.  Try removepolygon_point or removecircle")
-        if not self.check_have_list():
+        print("remove is not currently supported for fence.  Try removepolygon, removecircle, or removepolygon_point")
+
+    def cmd_removecircle(self, args):
+        if len(args) < 1:
+            print("usage: fence removecircle INDEX")
             return
+        self.removecircle(int(args[0]))
+
+    def cmd_removepolygon_point(self, args):
+        if len(args) < 2:
+            print("usage: fence removepolygon_point POLY_FIRSTPOINT POINT_OFFSET")
+            return
+        self.removepolygon_point(int(args[0]), int(args[1]))
 
     def removereturnpoint(self, seq):
         '''remove returnpoint at offset seq'''
@@ -522,6 +532,9 @@ class FenceModule(mission_item_protocol.MissionItemProtocolModule):
         self.setcircleradius(int(args[0]), radius=float(args[1]))
 
     def cmd_movecircle(self, args):
+        if len(args) < 1:
+            print("usage: fence movecircle INDEX")
+            return
         self.movecircle(int(args[0]))
 
     def removecircle(self, seq):
@@ -836,6 +849,8 @@ class FenceModule(mission_item_protocol.MissionItemProtocolModule):
             'addcircle': (self.cmd_addcircle, ["<inclusion|inc|exclusion|exc>", "RADIUS"]),
             'addhomecircle': (self.cmd_addhomecircle, ["RADIUS"]),
             'movecircle': (self.cmd_movecircle, []),
+            'removecircle': (self.cmd_removecircle, ["INDEX"]),
+            'removepolygon_point': (self.cmd_removepolygon_point, ["POLY_FIRSTPOINT", "POINT_OFFSET"]),
             'setcircleradius': (self.cmd_setcircleradius, ["seq radius"]),
             'addpoly': (self.cmd_addpoly, ["<inclusion|inc|exclusion|exc>", "<radius>" "<pointcount>", "<rotation>"]),
             'movepolypoint': (self.cmd_movepolypoint, ["POLY_FIRSTPOINT", "POINT_OFFSET"]),
