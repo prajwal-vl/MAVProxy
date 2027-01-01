@@ -424,6 +424,15 @@ class MPState(object):
                     ex_modpath = modpath
                 if mpstate.settings.moddebug > 1:
                     print(get_exception_stacktrace(msg))
+            except Exception as msg:
+                # A module can fail after importing successfully (for example
+                # while initializing an optional GUI dependency). Report the
+                # failure through the normal module-loading path instead of
+                # leaking an exception into the command loop.
+                ex = msg
+                if mpstate.settings.moddebug > 1:
+                    print(get_exception_stacktrace(msg))
+                break
         help_traceback = ""
         if mpstate.settings.moddebug < 3:
             help_traceback = " Use 'set moddebug 3' in the MAVProxy console to enable traceback"
